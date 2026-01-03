@@ -82,6 +82,7 @@ export type AuthVerificationResponse = (
       level: AccessLevel;
     }
 ) & {
+  basicUsername?: string;
   configs: AuthVerificationPreloadConfigs;
 };
 
@@ -89,6 +90,7 @@ export const authVerificationResponseSchema = z.union([
   z
     .object({
       initialUser: z.literal(true),
+      basicUsername: z.string().optional(),
       configs: authVerificationPreloadConfigsSchema,
     })
     .strict(),
@@ -97,6 +99,7 @@ export const authVerificationResponseSchema = z.union([
       initialUser: z.literal(false),
       username: z.string(),
       level: z.enum(AccessLevel),
+      basicUsername: z.string().optional(),
       configs: authVerificationPreloadConfigsSchema,
     })
     .strict(),

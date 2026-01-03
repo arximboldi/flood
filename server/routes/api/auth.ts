@@ -221,13 +221,16 @@ const authRoutes = async (fastify: FastifyInstance) => {
           401: z
             .object({
               configs: authVerificationPreloadConfigsSchema,
-              username: z.string().optional(),
+              basicUsername: z.string().optional(),
             })
             .strict(),
         },
       },
     },
     async (req, reply): Promise<void> => {
+      const auth = extractBasicAuth(req);
+      const basicUsername = auth?.username;
+
       if (config.authMethod === 'none') {
         const {username, level} = Users.getConfigUser();
 
@@ -237,6 +240,7 @@ const authRoutes = async (fastify: FastifyInstance) => {
           initialUser: false,
           username,
           level,
+          basicUsername,
           configs: preloadConfigs,
         };
 
@@ -248,6 +252,7 @@ const authRoutes = async (fastify: FastifyInstance) => {
         handleInitialUser: () => {
           const response: AuthVerificationResponse = {
             initialUser: true,
+            basicUsername,
             configs: preloadConfigs,
           };
           reply.send(response);
@@ -256,16 +261,16 @@ const authRoutes = async (fastify: FastifyInstance) => {
           const user = await resolveRequestUser(req);
 
           if (user == null) {
-            const auth = extractBasicAuth(req);
             reply.status(401).send({
+              basicUsername,
               configs: preloadConfigs,
-              ...(auth ? {username: auth.username} : {}),
             });
             return;
           }
 
           const response: AuthVerificationResponse = {
             initialUser: false,
+            basicUsername,
             username: user.username,
             level: user.level,
             configs: preloadConfigs,
