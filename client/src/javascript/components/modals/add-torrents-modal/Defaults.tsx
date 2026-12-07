@@ -1,5 +1,6 @@
 import axios from 'axios';
 import ConfigStore from '@client/stores/ConfigStore';
+import type {AuthVerificationResponse} from '@shared/schema/api/auth';
 
 const {baseURI} = ConfigStore;
 
@@ -31,6 +32,7 @@ function createResource<T>(promise: Promise<T>) {
 
 export const DEFAULT_TAG = createResource(
   axios.get<AuthVerificationResponse>(`${baseURI}api/auth/verify`, {withCredentials: true}).then(({data}) => {
-    return data.username && data.username != '_config' ? data.username : data.basicUsername ? data.basicUsername : '';
+    const username = data.initialUser ? undefined : data.username;
+    return username && username != '_config' ? username : data.basicUsername || '';
   }),
 );
