@@ -246,8 +246,8 @@ importers:
         specifier: 7.0.0
         version: 7.0.0(@fastify/swagger@9.8.1(supports-color@10.2.2))(fastify@5.12.6)(openapi-types@12.1.3)(zod@4.6.6)
       feedsub:
-        specifier: 0.7.8
-        version: 0.7.8
+        specifier: 1.0.2
+        version: 1.0.2
       form-data:
         specifier: 4.0.6
         version: 4.0.6
@@ -4308,13 +4308,13 @@ packages:
       picomatch:
         optional: true
 
-  feedme@2.0.2:
-    resolution: {integrity: sha512-0RNn0uLaSey8EThxgABR0T1Q47kSRatYnAXy1cfUc8/eypqXiAu38XGthuwwzb7mESCD9465k6Nym8D9AtB8HA==}
-    engines: {node: '>=10'}
+  feedme@2.0.7:
+    resolution: {integrity: sha512-V4TVUF+RZ7Qg0Boim6W+ls08WCtlLtIy7fVxhDSmDijyskhOMG1BgEPtSjAXYHyVfvabn87T27rsYj5Af3fSwg==}
+    engines: {node: '>=20'}
 
-  feedsub@0.7.8:
-    resolution: {integrity: sha512-gxq7gpWf2eOJsIgvTKRvb7Gljvh8sufdJe0ewlCFDpviLBFi2YlDnJ2gj+DIQYel4YNjjSAydPV0+f9jHobdpg==}
-    engines: {node: '>=10'}
+  feedsub@1.0.2:
+    resolution: {integrity: sha512-uKJ2nbMBE3FaK87dr1m+QNLcIBK8Raqqh58SlHGYp7qxqqz4VDO2moO6u6nARGdk7Zd15mmWXuLwpMe140PTaA==}
+    engines: {node: '>=20'}
 
   fetch-blob@3.2.0:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
@@ -4516,6 +4516,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -5644,9 +5645,9 @@ packages:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
 
-  miniget@4.2.3:
-    resolution: {integrity: sha512-SjbDPDICJ1zT+ZvQwK0hUcRY4wxlhhNpHL9nJOB2MEAXRGagTljsO8MEDzQMTFf0Q8g4QNi8P9lEm/g7e+qgzA==}
-    engines: {node: '>=12'}
+  miniget@4.2.10:
+    resolution: {integrity: sha512-665CTyuEHR0WgAz/k2OL94jAznfDNHjIkxjo2ktD2xT/i8jsOJR19nCirICZOdxNqfAjXGb34TTnQj/wMgZSMg==}
+    engines: {node: '>=20'}
 
   minimatch@10.2.5:
     resolution: {integrity: sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==}
@@ -5734,9 +5735,9 @@ packages:
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
-  newsemitter@1.0.2:
-    resolution: {integrity: sha512-N9jDBdccPetXfeM5/VkUYZewdVLQ3FzcjCuMqkJCze3tDEViP9cba0aK0oHl19Jj7GkfNxsEtntRhIzgAJ8HiA==}
-    engines: {node: '>=10'}
+  newsemitter@1.0.6:
+    resolution: {integrity: sha512-vMEHN4C3jZqWhfJOqaa9Ts4qMktnmhPz9sfQ5vSQJm9iqsJ4o2kHKQmdBXkfdvIgMY/waXiFOzNv33FqTGe8jg==}
+    engines: {node: '>=20'}
 
   node-abi@3.98.0:
     resolution: {integrity: sha512-Llh8noNw7s15m+rmIrZnZQbe4gLyasL9loT74rC92PkmwWKeEedKvc7o6pjp8B3MhrYT/Cl846NOYZbz1wmddw==}
@@ -6897,9 +6898,6 @@ packages:
   tiny-lru@13.0.0:
     resolution: {integrity: sha512-xDHxKKS1FdF0Tv2P+QT7IeSEg74K/8cEDzbv3Tv6UyHHUgBOjOiQiBp818MGj66dhurQus/IBcoAbwIKtSGc6Q==}
     engines: {node: '>=14'}
-
-  tiny-typed-emitter@2.1.0:
-    resolution: {integrity: sha512-qVtvMxeXbVej0cQWKqVSSAHmKZEHAvxdF8HEUBFWts8h+xEo5m/lEiPakuyZ3BnCBjOD8i24kzNOiOLLgsSxhA==}
 
   tinybench@6.1.4:
     resolution: {integrity: sha512-9APumHG7r4yOk4X4WlkmE71aZcv1gvin1czO3OQ1U9iJcFA5Ja/ygyb0vPOVHTthFozUYs8CLoLUlM8grb2lTQ==}
@@ -11439,17 +11437,16 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  feedme@2.0.2:
+  feedme@2.0.7:
     dependencies:
       clarinet: 0.12.6
       sax: 1.6.0
 
-  feedsub@0.7.8:
+  feedsub@1.0.2:
     dependencies:
-      feedme: 2.0.2
-      miniget: 4.2.3
-      newsemitter: 1.0.2
-      tiny-typed-emitter: 2.1.0
+      feedme: 2.0.7
+      miniget: 4.2.10
+      newsemitter: 1.0.6
 
   fetch-blob@3.2.0:
     dependencies:
@@ -13066,7 +13063,7 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  miniget@4.2.3: {}
+  miniget@4.2.10: {}
 
   minimatch@10.2.5:
     dependencies:
@@ -13145,7 +13142,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  newsemitter@1.0.2: {}
+  newsemitter@1.0.6: {}
 
   node-abi@3.98.0:
     dependencies:
@@ -14583,8 +14580,6 @@ snapshots:
   tiny-invariant@1.3.3: {}
 
   tiny-lru@13.0.0: {}
-
-  tiny-typed-emitter@2.1.0: {}
 
   tinybench@6.1.4: {}
 
