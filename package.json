@@ -121,7 +121,7 @@
     "@vitest/coverage-v8": "5.0.1",
     "@yao-pkg/pkg": "6.24.0",
     "autoprefixer": "10.6.1",
-    "axios": "1.20.0",
+    "axios": "1.22.0",
     "axios-mock-adapter": "2.1.0",
     "bencode": "4.0.1",
     "chalk": "6.0.0",
